@@ -1,5 +1,7 @@
 // Package sorting implements here
-package sorting
+package sorting 
+
+// import "fmt"
 
 type Strategy[T any] interface {
 	Sort(arr []T, less func(T, T) bool) []T
@@ -64,6 +66,38 @@ func (m MergeSort[T]) Sort(arr []T, less func(T, T) bool) []T {
 
 type InsertionSort[T any] struct{}
 
+
 func (i InsertionSort[T]) Sort(arr []T, less func(T, T) bool) []T {
+	n := len(arr)
+	for right := 1 ; right < n; right++ {
+		for left := right-1; left >= 0; left-- {
+			if !less(arr[right], arr[left]) {
+				arr[right], arr[left] = arr[left], arr[right]
+				right = left
+			}
+		}			
+	}
+	return arr
+}
+
+type SelectionSort[T any] struct {}
+
+func (s SelectionSort[T]) Sort(arr []T, less func(T, T) bool) []T {
+	n := len(arr)
+	for i := 0; i < n; i++{
+		x := i
+		for j := i+1 ; j < n-1 ; j++ {
+			if !less(arr[j], arr[x]) {
+				x = j 
+			}
+		}
+		arr[x], arr[i] = arr[i], arr[x]
+	}
+	return arr
+}
+
+type QuickSort[T any] struct{}
+
+func (q QuickSort[T]) Sort(arr []T, less func(T, T) bool) []T {
 	return arr
 }

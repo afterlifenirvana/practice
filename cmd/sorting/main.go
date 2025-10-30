@@ -1,4 +1,4 @@
-package main
+package main 
 
 import (
 	"fmt"
@@ -19,7 +19,7 @@ func GenerateArrayInt(size int) []int {
 }
 
 func TestStrategy(name string, strategy sorting.Strategy[int]) {
-	nums := GenerateArrayInt(20)
+	nums := GenerateArrayInt(7)
 	sorter := &sorting.Sorter[int]{}
 	fmt.Print(name)
 	fmt.Println(" Sort :-")
@@ -29,12 +29,18 @@ func TestStrategy(name string, strategy sorting.Strategy[int]) {
 	fmt.Println(result)
 }
 
+func Compare(a, b int) int {
+	return a - b
+}
+
 func main() {
 	fmt.Println("Hello ! Let's test sorting")
 
 	testPool := map[string]sorting.Strategy[int]{
 		"Bubble": sorting.BubbleSort[int]{},
 		"Merge":  sorting.MergeSort[int]{},
+		"Insertion": sorting.InsertionSort[int]{},
+		"Selection": sorting.SelectionSort[int]{},
 	}
 
 	for key, value := range testPool {
